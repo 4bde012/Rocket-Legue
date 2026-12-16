@@ -8,10 +8,10 @@ export function getGameMode(mode) {
 }
 
 export function isGoalPosition(position, options = {}) {
-  const goalHalfWidth = options.goalHalfWidth ?? 5;
+  const goalHalfWidth = options.goalHalfWidth ?? 6.5;
   const goalHeight = options.goalHeight ?? 4.5;
-  const ballRadius = options.ballRadius ?? 1.5;
-  const goalPlane = options.goalPlane ?? 29.2;
+  const ballRadius = options.ballRadius ?? 1.8;
+  const goalPlane = options.goalPlane ?? 39.2;
   const postHalfThickness = options.postHalfThickness ?? 0.18;
   const crossbarHalfThickness = options.crossbarHalfThickness ?? 0.18;
   const safeHalfWidth = goalHalfWidth - ballRadius - postHalfThickness;
