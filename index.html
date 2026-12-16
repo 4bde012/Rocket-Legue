@@ -87,6 +87,14 @@ button,select{font:inherit}
     showLoadError(reason && reason.message ? reason.message : "Error al cargar el motor 3D.");
   });
 </script>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs"
+    }
+  }
+</script>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
