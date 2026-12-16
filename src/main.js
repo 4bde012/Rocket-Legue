@@ -442,7 +442,10 @@ function animate(now) {
       readInput(dt);
       const pickup = tickBoostPads(boostPads, carBody.translation(), dt, boost);
       boost = pickup.boost;
-      if (pickup.collected.length > 0) setMessage("+ BOOST");
+      if (pickup.collected.length > 0) {
+        setMessage("+ BOOST");
+        window.setTimeout(() => { if (running && !paused) setMessage(""); }, 650);
+      }
       if (modeSettings.hasRival) updateRivalAI(dt);
       stepPhysics(world, dt);
       checkGoal();
