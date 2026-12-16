@@ -78,3 +78,12 @@ npm run build
 ```
 
 El proyecto es independiente y no utiliza nombres, logotipos, modelos ni recursos propietarios de otros videojuegos.
+
+
+## Mejoras de gameplay añadidas
+
+- Seis pads de boost repartidos por las bandas del estadio.
+- Los pads se recogen al pasar cerca, recargan hasta 35 puntos (sin superar 100) y reaparecen tras 8 segundos.
+- Indicadores visuales animados muestran cuándo cada pad está disponible.
+- La lógica de recogida está aislada y cubierta por pruebas automatizadas.
+
