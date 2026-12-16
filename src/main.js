@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { createPhysicsWorld, stepPhysics } from "./physics.js";
 import { createCarBody, driveCar } from "./car.js";
 import { createBallBody } from "./ball.js";
+import { tickBoostPads } from "./boostPads.js";
 import { getGameMode, isGoalPosition } from "./gameModes.js";
 
 async function initGame() {
@@ -109,6 +110,41 @@ function createCarVisual(bodyColor = 0x06aaff, glowColor = 0x023b72) {
   return { group, wheels, boostFlame };
 }
 
+function createBoostPadVisuals() {
+  const pads = [];
+  for (const z of [-20, 0, 20]) {
+    for (const x of [-12, 12]) {
+      const group = new THREE.Group();
+      const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x35e8ff, transparent: true, opacity: 0.95 });
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.13, 10, 40), ringMaterial);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.16;
+      group.add(ring);
+      const core = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.68, 0.68, 0.12, 24),
+        new THREE.MeshBasicMaterial({ color: 0x168cff, transparent: true, opacity: 0.8 })
+      );
+      core.position.y = 0.08;
+      group.add(core);
+      group.position.set(x, 0.04, z);
+      scene.add(group);
+      pads.push({ x, z, cooldown: 0, group, ring, core, ringMaterial });
+    }
+  }
+  return pads;
+}
+
+function updateBoostPadVisuals(dt) {
+  for (const pad of boostPads) {
+    pad.group.rotation.y += dt * 0.8;
+    const ready = pad.cooldown <= 0;
+    pad.ringMaterial.opacity = ready ? 0.95 : 0.18;
+    pad.core.visible = ready;
+    const pulse = 1 + Math.sin(performance.now() * 0.004 + pad.x + pad.z) * 0.06;
+    pad.ring.scale.setScalar(ready ? pulse : 0.82);
+  }
+}
+
 function createBallVisual() {
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(1.5, 32, 32),
@@ -144,6 +180,7 @@ const rivalBody = createCarBody(RAPIER, world, { x: 0, y: 1.1, z: -15 });
 const rivalVisual = createCarVisual(0xff8c32, 0x7a2600);
 const ballBody = createBallBody(RAPIER, world, { x: 0, y: 2, z: 0 });
 const ballVisual = createBallVisual();
+const boostPads = createBoostPadVisuals();
 
 const keys = new Set();
 let running = false;
@@ -403,6 +440,12 @@ function animate(now) {
       }
     } else {
       readInput(dt);
+      const pickup = tickBoostPads(boostPads, carBody.translation(), dt, boost);
+      boost = pickup.boost;
+      if (pickup.collected.length > 0) {
+        setMessage("+ BOOST");
+        window.setTimeout(() => { if (running && !paused) setMessage(""); }, 650);
+      }
       if (modeSettings.hasRival) updateRivalAI(dt);
       stepPhysics(world, dt);
       checkGoal();
@@ -414,6 +457,7 @@ function animate(now) {
     }
     updateCamera(dt);
   }
+  updateBoostPadVisuals(dt);
   syncVisuals();
   renderer.render(scene, camera);
 }

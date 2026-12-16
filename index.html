@@ -1,201 +1,76 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEON STRIKE</title>
-
+<meta name="theme-color" content="#050914">
+<title>NEON STRIKE — Car Soccer</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  overflow: hidden;
-  background: #050914;
-  font-family: Arial, sans-serif;
-  color: white;
-}
-canvas { display: block; }
-
-#hud {
-  position: fixed;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  padding: 14px 25px;
-  background: #071526dd;
-  border: 1px solid #21d9ff88;
-  border-radius: 14px;
-  z-index: 5;
-}
-.score { font-size: 30px; font-weight: bold; }
-.blue { color: #19caff; }
-.orange { color: #ff8c32; }
-#timer { font-size: 23px; }
-#boostBox {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 220px;
-  height: 17px;
-  border: 2px solid white;
-  border-radius: 20px;
-  overflow: hidden;
-}
-#boost {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg,#00bfff,#a7ffff);
-}
-#boostText {
-  position: fixed;
-  bottom: 48px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-#help {
-  position: fixed;
-  bottom: 18px;
-  left: 18px;
-  font-size: 12px;
-  line-height: 1.8;
-  color: #c2d7e8;
-  background: #071526bb;
-  padding: 12px;
-  border-radius: 10px;
-}
-#message {
-  position: fixed;
-  top: 30%;
-  width: 100%;
-  text-align: center;
-  font-size: 42px;
-  font-weight: bold;
-  text-shadow: 0 0 20px #00bfff;
-  pointer-events: none;
-}
-#pause, #cameraMode {
-  position: fixed;
-  right: 18px;
-  top: 18px;
-  padding: 10px 16px;
-  color: white;
-  background: #102a44;
-  border: 1px solid #22d9ff;
-  border-radius: 8px;
-  cursor: pointer;
-  z-index: 10;
-}
-#menu {
-  position: fixed;
-  inset: 0;
-  background: #050914eF;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 20;
-}
-#cameraMode {
-  top: 64px;
-  color: white;
-  background: #102a44;
-  border: 1px solid #22d9ff;
-  border-radius: 8px;
-  padding: 9px 12px;
-  cursor: pointer;
-  z-index: 10;
-}
-#menu h1 {
-  font-size: clamp(40px, 8vw, 85px);
-  margin: 0;
-  color: #20d9ff;
-  text-shadow: 0 0 30px #00aaff;
-}
-#menu p { color: #a8c5db; }
-#loadError {
-  display: none;
-  max-width: min(90vw, 620px);
-  color: #ffd0d0;
-  background: #501c2a;
-  border: 1px solid #ff647c;
-  border-radius: 8px;
-  padding: 12px 16px;
-  text-align: center;
-}
-#gameMode {
-  width: min(82vw, 310px);
-  margin-top: 16px;
-  padding: 12px 14px;
-  color: white;
-  background: #102a44;
-  border: 1px solid #22d9ff88;
-  border-radius: 9px;
-  font-size: 16px;
-}
-#menu button {
-  padding: 15px 45px;
-  margin-top: 20px;
-  background: #00bfff;
-  border: none;
-  border-radius: 9px;
-  font-weight: bold;
-  font-size: 19px;
-  cursor: pointer;
-}
-#menu button:hover { background: white; }
+:root{color-scheme:dark;--cyan:#22d9ff;--blue:#16bfff;--orange:#ff8b38;--panel:rgba(5,15,30,.82)}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#050914;color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+canvas{display:block}
+button,select{font:inherit}
+#hud{position:fixed;z-index:5;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(16px,3vw,38px);min-width:250px;justify-content:center;padding:11px 28px;background:linear-gradient(110deg,rgba(5,25,48,.94),rgba(8,15,32,.92));border:1px solid #35cfff66;border-radius:16px;box-shadow:0 10px 40px #0008,0 0 24px #00bfff18;backdrop-filter:blur(14px)}
+.score{font-size:clamp(25px,4vw,36px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 18px currentColor}
+.blue{color:var(--blue)}.orange{color:var(--orange)}
+#timer{font-size:clamp(17px,2.4vw,24px);font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums}
+#boostBox{position:fixed;z-index:5;bottom:25px;left:50%;transform:translateX(-50%);width:min(250px,45vw);height:15px;padding:2px;border:1px solid #dff8ffbb;border-radius:20px;background:#071426;box-shadow:0 0 22px #00bfff44;overflow:hidden}
+#boost{width:100%;height:100%;border-radius:20px;background:linear-gradient(90deg,#087dff,#20eaff,#c7ffff);box-shadow:0 0 12px #00d9ff;transition:width .08s linear}
+#boostText{position:fixed;z-index:5;bottom:47px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;letter-spacing:4px;color:#c5efff;text-shadow:0 0 12px #00bfff}
+#help{position:fixed;z-index:5;bottom:18px;left:18px;padding:11px 14px;border:1px solid #79cfff30;border-radius:12px;background:var(--panel);color:#c6dced;font-size:11px;line-height:1.75;backdrop-filter:blur(12px);box-shadow:0 8px 30px #0005}
+#help strong{color:#fff}
+#message{position:fixed;z-index:6;top:29%;left:0;width:100%;padding:0 16px;text-align:center;font-size:clamp(28px,5vw,52px);font-weight:1000;letter-spacing:2px;color:#fff;text-shadow:0 0 12px #00bfff,0 0 36px #00bfff;pointer-events:none}
+#pause,#cameraMode{position:fixed;z-index:10;right:18px;top:18px;padding:10px 15px;border:1px solid #35d7ff88;border-radius:10px;background:rgba(7,28,49,.9);color:#eafaff;font-size:11px;font-weight:850;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(10px);transition:background .2s,border-color .2s,transform .2s}
+#cameraMode{top:64px}
+#pause:hover,#cameraMode:hover{background:#0e4264;border-color:var(--cyan);transform:translateY(-1px)}
+#menu{position:fixed;z-index:20;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(0,143,214,.19),transparent 48%),linear-gradient(135deg,rgba(3,8,19,.96),rgba(4,17,35,.96));backdrop-filter:blur(12px)}
+#menu h1{margin:0;color:#eafaff;font-size:clamp(48px,10vw,100px);font-weight:1000;line-height:.95;letter-spacing:-4px;text-shadow:0 0 12px #00bfff,0 0 46px #007bff88}
+#menu .eyebrow{margin:18px 0 8px;color:#32dfff;font-size:11px;font-weight:900;letter-spacing:6px}
+#menu .intro{margin:5px 0 22px;color:#a8c5db;text-align:center;font-size:14px}
+#menu label{margin-bottom:8px;color:#b9d8e9;font-size:11px;font-weight:800;letter-spacing:2px}
+#gameMode{width:min(82vw,340px);padding:13px 15px;color:#fff;background:#102a44;border:1px solid #35cfff77;border-radius:10px;font-size:14px;outline:none}
+#modeDescription{min-height:20px;color:#9ebbd0;font-size:12px;text-align:center}
+#menu button{margin-top:16px;padding:15px 58px;border:1px solid #8cf0ff;border-radius:10px;background:linear-gradient(100deg,#007dce,#16cfff);color:#001421;font-size:15px;font-weight:1000;letter-spacing:2px;cursor:pointer;box-shadow:0 0 28px #00bfff55;transition:transform .2s,filter .2s}
+#menu button:hover{transform:translateY(-2px) scale(1.025);filter:brightness(1.2)}
+#loadError{display:none;max-width:min(90vw,620px);padding:12px 16px;border:1px solid #ff647c;border-radius:8px;background:#501c2a;color:#ffd0d0;text-align:center}
+@media(max-width:650px){#hud{top:10px;gap:20px;padding:9px 20px}#pause,#cameraMode{right:10px;padding:8px 10px;font-size:9px}#cameraMode{top:55px}#help{left:10px;bottom:10px;padding:8px 10px;font-size:9px;line-height:1.55;max-width:48vw}#boostBox{bottom:15px;width:180px}#boostText{bottom:34px}#message{top:25%}}
+@media(max-height:520px){#help{display:none}#menu h1{font-size:54px}#menu .intro{margin-bottom:10px}#menu button{margin-top:8px;padding:11px 42px}}
 </style>
-
 </head>
-
 <body>
-
 <div id="menu">
   <h1>NEON STRIKE</h1>
-  <p>FUTURISTIC CAR SOCCER</p>
-  <p>Elige cómo quieres jugar.</p>
+  <p class="eyebrow">FUTURISTIC CAR SOCCER</p>
+  <p class="intro">Domina el turbo, vuela hacia la pelota y marca el gol decisivo.</p>
   <label for="gameMode">MODO DE JUEGO</label>
   <select id="gameMode">
-    <option value="match">Partido local 1 contra 1</option>
-    <option value="training">Entrenamiento libre</option>
+    <option value="match">PARTIDO · 1 VS 1</option>
+    <option value="training">ENTRENAMIENTO LIBRE</option>
   </select>
   <p id="modeDescription">Juega contra la IA y marca más goles en 3 minutos.</p>
   <p id="loadError" role="alert"></p>
   <button id="start" type="button">JUGAR</button>
 </div>
-
 <div id="hud">
   <div class="score blue" id="blueScore">0</div>
   <div id="timer">03:00</div>
   <div class="score orange" id="orangeScore">0</div>
 </div>
-
-<button id="pause">PAUSA</button>
+<button id="pause" type="button">PAUSA</button>
 <button id="cameraMode" type="button">CÁMARA: COCHE</button>
-<div id="message"></div>
+<div id="message" aria-live="polite"></div>
 <div id="boostText">BOOST</div>
 <div id="boostBox"><div id="boost"></div></div>
-
 <div id="help">
-  W / ↑ : Acelerar<br>
-  S / ↓ : Frenar / Marcha atrás<br>
-  A / D : Girar<br>
-  ESPACIO : Primer salto / segundo salto y dodge<br>
-  SHIFT : Turbo<br>
-  CTRL : Derrapar<br>
-  Q / E : Girar en el aire<br>
-  C : Cambiar cámara coche / pelota<br>
-  Mando: sticks, gatillos y botones A/B<br>
-  R : Reiniciar pelota en entrenamiento<br>
-  P : Pausar
+  <strong>W / ↑</strong> Acelerar<br>
+  <strong>S / ↓</strong> Frenar / marcha atrás<br>
+  <strong>A / D</strong> Girar · <strong>ESPACIO</strong> Saltar / dodge<br>
+  <strong>SHIFT</strong> Turbo · <strong>CTRL</strong> Derrapar<br>
+  <strong>Q / E</strong> Control aéreo · <strong>C</strong> Cámara<br>
+  <strong>R</strong> Reiniciar pelota (entrenamiento) · <strong>P</strong> Pausa<br>
+  Mando: stick, gatillos y botones
 </div>
-
 <script>
   function showLoadError(message) {
     const panel = document.getElementById("loadError");
@@ -213,6 +88,5 @@ canvas { display: block; }
   });
 </script>
 <script type="module" src="./src/main.js"></script>
-
 </body>
 </html>

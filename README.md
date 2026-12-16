@@ -19,10 +19,8 @@ Abre la dirección local que muestre Vite en el terminal.
 |---|---|
 | W / ↑ | Acelerar |
 | S / ↓ | Marcha atrás |
-| A / ← | Girar a la izquierda |
-| D / → | Girar a la derecha |
-| Espacio / A (mando) | Primer salto; pulsa de nuevo en el aire para el segundo salto/dodge |
-| Inicio de partido / saque | Cuenta atrás de 3 segundos |
+| A / ← / D / → | Girar |
+| Espacio / A (mando) | Primer salto; pulsa de nuevo en el aire para dodge |
 | Shift / B (mando) | Turbo |
 | Control / X (mando) | Derrape |
 | Q / E | Control de giro en el aire |
@@ -38,42 +36,54 @@ El mando utiliza la Gamepad API del navegador. La asignación exacta puede varia
 
 - `src/main.js`: escena 3D, interfaz, cámara, entrada y bucle de partida.
 - `src/physics.js`: inicialización y actualización del mundo Rapier.
-- `src/car.js`: cuerpo físico y control del coche.
+- `src/car.js`: cuerpo físico, aceleración, agarre, derrape y control aéreo.
 - `src/ball.js`: cuerpo físico de la pelota.
-- `index.html`: menú y HUD.
+- `src/boostPads.js`: recogida, recarga y enfriamiento de pads de turbo.
+- `src/gameModes.js`: modos de juego y detección de goles.
+- `index.html`: menú, HUD y estilos responsive.
 
 ## Estado de desarrollo
 
-### Ya implementado en esta fase
+### Implementado
 
-- Partido local contra un rival controlado por IA básica.
-- Coche conducible, aceleración, frenado/marcha atrás, dirección y derrape.
-- Turbo con reserva de energía.
-- Cuenta atrás de saque de 3 segundos.
-- Primer salto y segundo salto/dodge direccional en el aire.
-- Entrenamiento libre sin rival ni cronómetro; goles de práctica y reinicio de pelota con R.
+- Partido local 1 contra 1 contra IA básica.
+- Entrenamiento libre sin rival ni cronómetro.
+- Coche conducible con aceleración, frenado, dirección y turbo.
+- Agarre lateral refinado y derrape con menor tracción.
+- Control aéreo en pitch, yaw y roll.
+- Primer salto y segundo salto/dodge direccional.
 - Pelota 3D con colisiones, rebotes y rotación.
-- Rapier usa el paquete compatible con bundlers para que el WebAssembly se integre en la compilación de Vite; esto aumenta algo el tamaño del JavaScript inicial.
-- Estadio con límites físicos, porterías, marcador y cronómetro. La detección de gol tiene en cuenta el radio de la pelota y el hueco útil entre postes.
-- Pausa, reinicio tras gol y protección al cambiar de pestaña.
-- Cámara dinámica del coche y modo de seguimiento de pelota.
-- Entrada de teclado y compatibilidad inicial con mandos mediante Gamepad API.
-- Paso de física fijo a 60 Hz con límite de recuperación ante caídas de FPS.
-- Pruebas unitarias de modos y detección de goles (`npm test`).
-- Compilación de producción con Vite.
+- Estadio, porterías, marcador, cronómetro y detección de goles.
+- Cuenta atrás de saque, pausa, reinicio tras gol y cámara dinámica.
+- Entrada de teclado y compatibilidad inicial con mandos.
+- Simulación física fija a 60 Hz.
+- Interfaz renovada con menú futurista y HUD adaptable a pantallas pequeñas.
+- Pruebas unitarias para modos, goles y controles del coche.
 
-### Pendiente: siguientes fases
+### Próximas fases recomendadas
 
-1. **Jugabilidad y físicas:** volteretas direccionales más completas, adherencia física real a paredes/techo, tuning de impactos y pruebas de equilibrio.
-2. **Partidas locales:** equipos 2v2 y 3v3, entrenamiento avanzado, selección de estadios y sus respectivas colisiones.
-3. **Interfaz y personalización:** garaje funcional, coches y pinturas originales, ajustes persistentes de controles/gráficos/sonido, pantallas de resultado.
-4. **Multijugador online:** servicio de servidor dedicado autoritativo, salas con códigos, matchmaking, sincronización, reconexión y medición de ping. No está implementado todavía; no se presenta el juego local como online.
-5. **Calidad y validación:** pruebas automatizadas de físicas y lógica, pruebas en navegadores/dispositivos, rendimiento, accesibilidad y revisión de errores.
+1. IA con posicionamiento, defensa, rotación y dificultad seleccionable.
+2. Más estadios con geometría y colisiones propias.
+3. Garaje con carrocerías, pinturas, ruedas y efectos originales.
+4. Audio, efectos de impacto, partículas y repeticiones de goles.
+5. Modos 2v2 y 3v3 locales.
+6. Multijugador online con servidor autoritativo, salas, matchmaking, sincronización y reconexión.
+7. Pruebas de equilibrio físico, rendimiento y compatibilidad en dispositivos reales.
 
-## Compilar
+## Compilar y probar
 
 ```bash
+npm test
 npm run build
 ```
 
 El proyecto es independiente y no utiliza nombres, logotipos, modelos ni recursos propietarios de otros videojuegos.
+
+
+## Mejoras de gameplay añadidas
+
+- Seis pads de boost repartidos por las bandas del estadio.
+- Los pads se recogen al pasar cerca, recargan hasta 35 puntos (sin superar 100) y reaparecen tras 8 segundos.
+- Indicadores visuales animados muestran cuándo cada pad está disponible.
+- La lógica de recogida está aislada y cubierta por pruebas automatizadas.
+
