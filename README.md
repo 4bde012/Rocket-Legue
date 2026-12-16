@@ -38,6 +38,7 @@ El mando utiliza la Gamepad API del navegador. La asignación exacta puede varia
 - `src/physics.js`: inicialización y actualización del mundo Rapier.
 - `src/car.js`: cuerpo físico, aceleración, agarre, derrape y control aéreo.
 - `src/ball.js`: cuerpo físico de la pelota.
+- `src/boostPads.js`: recogida, recarga y enfriamiento de pads de turbo.
 - `src/gameModes.js`: modos de juego y detección de goles.
 - `index.html`: menú, HUD y estilos responsive.
 
@@ -61,14 +62,13 @@ El mando utiliza la Gamepad API del navegador. La asignación exacta puede varia
 
 ### Próximas fases recomendadas
 
-1. Pads de turbo recargables y feedback audiovisual al recogerlos.
-2. IA con posicionamiento, defensa, rotación y dificultad seleccionable.
-3. Más estadios con geometría y colisiones propias.
-4. Garaje con carrocerías, pinturas, ruedas y efectos originales.
-5. Audio, efectos de impacto, partículas y repeticiones de goles.
-6. Modos 2v2 y 3v3 locales.
-7. Multijugador online con servidor autoritativo, salas, matchmaking, sincronización y reconexión.
-8. Pruebas de equilibrio físico, rendimiento y compatibilidad en dispositivos reales.
+1. IA con posicionamiento, defensa, rotación y dificultad seleccionable.
+2. Más estadios con geometría y colisiones propias.
+3. Garaje con carrocerías, pinturas, ruedas y efectos originales.
+4. Audio, efectos de impacto, partículas y repeticiones de goles.
+5. Modos 2v2 y 3v3 locales.
+6. Multijugador online con servidor autoritativo, salas, matchmaking, sincronización y reconexión.
+7. Pruebas de equilibrio físico, rendimiento y compatibilidad en dispositivos reales.
 
 ## Compilar y probar
 
