@@ -87,9 +87,38 @@ function createCarVisual(bodyColor = 0x06aaff, glowColor = 0x023b72) {
   glass.position.set(0, 0.72, -0.72);
   group.add(glass);
 
+  const accent = new THREE.MeshBasicMaterial({ color: glowColor });
+  const lamp = new THREE.MeshBasicMaterial({ color: 0xe9fbff });
+  const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(2.28, 0.22, 0.22), material(0x26384b, glowColor, 0.65));
+  frontBumper.position.set(0, -0.22, -1.98);
+  group.add(frontBumper);
+  const rearBumper = frontBumper.clone();
+  rearBumper.position.z = 1.98;
+  group.add(rearBumper);
+
+  // Alerón deportivo y dos soportes visibles.
+  const spoiler = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.12, 0.48), material(0x101b2b, glowColor, 0.7));
+  spoiler.position.set(0, 1.02, 1.72);
+  group.add(spoiler);
+  for (const x of [-0.62, 0.62]) {
+    const support = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.34, 0.12), material(0x25394d, glowColor, 0.6));
+    support.position.set(x, 0.83, 1.66);
+    group.add(support);
+  }
+
+  // Faros delanteros y pilotos traseros con color de equipo.
+  for (const x of [-0.82, 0.82]) {
+    const headlight = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.16, 0.06), lamp);
+    headlight.position.set(x, 0.08, -2.08);
+    group.add(headlight);
+    const tailLight = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.13, 0.06), accent);
+    tailLight.position.set(x, 0.12, 2.08);
+    group.add(tailLight);
+  }
+
   const boostFlame = new THREE.Mesh(
     new THREE.ConeGeometry(0.4, 1.45, 16),
-    new THREE.MeshBasicMaterial({ color: 0x35dfff, transparent: true, opacity: 0.9 })
+    new THREE.MeshBasicMaterial({ color: glowColor, transparent: true, opacity: 0.95 })
   );
   boostFlame.rotation.x = Math.PI / 2;
   boostFlame.position.set(0, 0.05, 2.15);
@@ -103,6 +132,13 @@ function createCarVisual(bodyColor = 0x06aaff, glowColor = 0x023b72) {
       wheel.rotation.z = Math.PI / 2;
       wheel.position.set(x, -0.42, z);
       group.add(wheel);
+      const rim = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.23, 0.23, 0.36, 12),
+        material(0x9bb4c9, glowColor, 0.85)
+      );
+      rim.rotation.z = Math.PI / 2;
+      rim.position.set(x * 1.015, -0.42, z);
+      group.add(rim);
       wheels.push(wheel);
     }
   }
@@ -151,6 +187,18 @@ function createBallVisual() {
     new THREE.MeshStandardMaterial({ color: 0xf6fbff, metalness: 0.2, roughness: 0.28, emissive: 0x244466, emissiveIntensity: 0.35 })
   );
   mesh.castShadow = true;
+  const equator = new THREE.Mesh(
+    new THREE.TorusGeometry(1.82, 0.055, 8, 48),
+    new THREE.MeshBasicMaterial({ color: 0x39dfff, transparent: true, opacity: 0.9 })
+  );
+  equator.rotation.x = Math.PI / 2;
+  mesh.add(equator);
+  const meridian = new THREE.Mesh(
+    new THREE.TorusGeometry(1.82, 0.035, 8, 48),
+    new THREE.MeshBasicMaterial({ color: 0xff9a42, transparent: true, opacity: 0.75 })
+  );
+  meridian.rotation.y = Math.PI / 2;
+  mesh.add(meridian);
   scene.add(mesh);
   return mesh;
 }
@@ -165,7 +213,7 @@ function fixedBox(x, y, z, hx, hy, hz) {
 }
 fixedBox(-24.5, 4, 0, 0.5, 4, 41);
 fixedBox(24.5, 4, 0, 0.5, 4, 41);
-for (const z of [-30.5, 30.5]) {
+for (const z of [-40.5, 40.5]) {
   fixedBox(-15.5, 4, z, 8.5, 4, 0.5);
   fixedBox(15.5, 4, z, 8.5, 4, 0.5);
   fixedBox(0, 6.5, z, 6.5, 1.5, 0.5);
