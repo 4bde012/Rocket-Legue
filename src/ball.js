@@ -7,8 +7,8 @@ export function createBallBody(RAPIER, world, position = { x: 0, y: 2, z: 0 }) {
   );
 
   world.createCollider(
-    RAPIER.ColliderDesc.ball(1.5)
-      .setMass(18)
+    RAPIER.ColliderDesc.ball(1.8)
+      .setMass(24)
       .setFriction(0.65)
       .setRestitution(0.72),
     body

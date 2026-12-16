@@ -10,7 +10,7 @@ export async function createPhysicsWorld() {
     RAPIER.RigidBodyDesc.fixed().setTranslation(0, -0.5, 0)
   );
   world.createCollider(
-    RAPIER.ColliderDesc.cuboid(18, 0.5, 30)
+    RAPIER.ColliderDesc.cuboid(24, 0.5, 40)
       .setFriction(1.2),
     groundBody
   );

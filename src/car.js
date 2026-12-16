@@ -6,8 +6,8 @@ export function createCarBody(RAPIER, world, position = { x: 0, y: 1.1, z: 12 })
     .enabledRotations(true, true, true);
 
   const body = world.createRigidBody(bodyDesc);
-  const collider = RAPIER.ColliderDesc.cuboid(1.05, 0.45, 1.8)
-    .setMass(100)
+  const collider = RAPIER.ColliderDesc.cuboid(1.2, 0.5, 2.05)
+    .setMass(115)
     .setFriction(1.25)
     .setRestitution(0.08);
   world.createCollider(collider, body);
