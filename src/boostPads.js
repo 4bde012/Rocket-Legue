@@ -2,7 +2,7 @@ export function tickBoostPads(pads, position, deltaSeconds, boost, options = {})
   const radius = options.radius ?? 2.4;
   const amount = options.amount ?? 35;
   const cooldown = options.cooldown ?? 8;
-  const dt = Math.max(0, Math.min(deltaSeconds, 0.1));
+  const dt = Math.max(0, deltaSeconds);
   let nextBoost = Math.max(0, Math.min(100, boost));
   const collected = [];
 
