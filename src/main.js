@@ -235,11 +235,11 @@ function resetBodies() {
   jumpCount = 0;
   gamepadJumpWasDown = false;
   boostActive = false;
-  carBody.setTranslation({ x: 0, y: 1.1, z: 15 }, true);
+  carBody.setTranslation({ x: 0, y: 1.1, z: 20 }, true);
   carBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
   carBody.setAngvel({ x: 0, y: 0, z: 0 }, true);
   carBody.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
-  rivalBody.setTranslation({ x: 0, y: 1.1, z: -15 }, true);
+  rivalBody.setTranslation({ x: 0, y: 1.1, z: -20 }, true);
   rivalBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
   rivalBody.setAngvel({ x: 0, y: 0, z: 0 }, true);
   rivalBody.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
